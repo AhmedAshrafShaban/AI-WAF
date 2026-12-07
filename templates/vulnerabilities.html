@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}AI-WAF – Vulnerabilities{% endblock %}
+{% block content %}
+<div class="wrap page">
+  <div class="head">
+    <div class="eyebrow">Vulnerabilities · الثغرات</div>
+    <h1>Know the attacks.</h1>
+    <p>What AI-WAF looks for, and what each attack tries to do.</p>
+    <p class="ar">ما الذي يبحث عنه AI-WAF، وماذا يحاول كل هجوم أن يفعل.</p>
+  </div>
+
+  <div class="intro">
+    <p>AI-WAF checks a web request before it reaches your application. It first looks for suspicious characters and keywords, then a machine learning model gives its verdict: attack or safe, with a confidence score.</p>
+    <p class="ar">يفحص AI-WAF الطلب قبل أن يصل إلى تطبيقك. يبحث أولًا عن رموز وكلمات مشبوهة، ثم يعطي نموذج تعلّم الآلة حكمه: هجوم أو آمن، مع نسبة الثقة.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>SQL Injection · حقن SQL</h3>
+      <p>The attacker adds database commands to an input to bypass a login or read data.</p>
+      <p class="ar">يضيف المهاجم أوامر قاعدة بيانات داخل مُدخل لتجاوز تسجيل الدخول أو قراءة البيانات.</p>
+      <code class="example">/login?user=admin' OR '1'='1' --</code>
+    </div>
+    <div class="card">
+      <h3>Cross-Site Scripting (XSS) · البرمجة عبر المواقع</h3>
+      <p>A malicious script is inserted into a page and runs in other users' browsers.</p>
+      <p class="ar">يُحقن سكربت ضار في الصفحة فيعمل في متصفحات المستخدمين الآخرين.</p>
+      <code class="example">/comment?text=&lt;script&gt;alert(1)&lt;/script&gt;</code>
+    </div>
+    <div class="card">
+      <h3>Path Traversal · تجاوز المسار</h3>
+      <p>The attacker uses ../ to reach files outside the allowed folder.</p>
+      <p class="ar">يستخدم المهاجم ../ للوصول إلى ملفات خارج المجلد المسموح به.</p>
+      <code class="example">/download?file=../../../etc/passwd</code>
+    </div>
+    <div class="card">
+      <h3>Command Injection · حقن الأوامر</h3>
+      <p>System commands are added to an input and run on the server.</p>
+      <p class="ar">تُضاف أوامر نظام إلى مُدخل فتُنفَّذ على الخادم.</p>
+      <code class="example">/ping?host=8.8.8.8; cat /etc/passwd</code>
+    </div>
+  </div>
+
+  <div class="note-box">
+    The model learned from the CSIC 2010 dataset, which mainly contains attacks such as SQL injection and XSS. Other attack types may be recognized less reliably.
+    <div class="ar">تعلّم النموذج من مجموعة بيانات CSIC 2010 التي تحتوي أساسًا على هجمات مثل حقن SQL وXSS، لذلك قد تكون دقة اكتشاف الأنواع الأخرى أقل.</div>
+  </div>
+</div>
+{% endblock %}
