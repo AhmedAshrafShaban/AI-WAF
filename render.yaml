@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: ai-waf
-    runtime: docker
-    plan: free
-    healthCheckPath: /health
